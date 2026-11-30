@@ -19,7 +19,7 @@ from os.path import basename, splitext
 import harmony_service_lib
 import pystac
 from harmony_service_lib import BaseHarmonyAdapter
-from harmony_service_lib.exceptions import HarmonyException
+from harmony_service_lib.exceptions import NoRetryException
 from harmony_service_lib.message import Source
 from harmony_service_lib.util import download, generate_output_filename, stage
 from pystac import Asset, Item
@@ -67,7 +67,9 @@ class NetcdfConverterService(BaseHarmonyAdapter):
             self.logger.info('Input item: %s', json.dumps(item.to_dict()))
             self.logger.info('Input source: %s', source)
             # Get the data file
-            asset = next(v for k, v in item.assets.items() if 'data' in (v.roles or []))
+            asset = next((v for v in item.assets.values() if 'data' in (v.roles or [])), None)
+            if asset is None:
+                raise NoRetryException(f'No asset with the "data" role in input STAC item {item.id}')
             self.logger.info('Downloading %s to %s', asset.href, output_dir)
             input_filename = download(
                 asset.href,
@@ -98,10 +100,10 @@ class NetcdfConverterService(BaseHarmonyAdapter):
                     self.logger,
                 )
             except Net2CogError as error:
-                raise HarmonyException(
+                raise NoRetryException(
                     f'net2cog failed to convert {asset.title}: {error}') from error
             except Exception as uncaught_exception:
-                raise HarmonyException(str(f'Uncaught error in net2cog. '
+                raise NoRetryException(str(f'Uncaught error in net2cog. '
                                            f'Notify net2cog service provider. '
                                            f'Message: {uncaught_exception}')) from uncaught_exception
 

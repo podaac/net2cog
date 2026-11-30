@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 ### Changed
+- [issues/110] Service failures unlikely to succeed on retry now raise `NoRetryException` instead of `HarmonyException`.
 ### Deprecated
 ### Removed
 ### Fixed
