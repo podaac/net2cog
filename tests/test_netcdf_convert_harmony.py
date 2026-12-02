@@ -10,7 +10,7 @@ import sys
 from unittest.mock import patch
 
 import pytest
-from harmony_service_lib.exceptions import HarmonyException
+from harmony_service_lib.exceptions import NoRetryException
 
 import net2cog.netcdf_convert_harmony
 
@@ -85,7 +85,7 @@ def test_service_all_variables(mock_environ, temp_dir, smap_rss_l3_sss_operation
 
 def test_service_error(mock_environ, temp_dir, smap_rss_l3_sss_operation_message, smap_rss_l3_sss_stac):
     """Test service invocation when an incorrect variable is supplied and no other
-    variables are provided. This should trigger a HarmonyException from an underlying
+    variables are provided. This should trigger a NoRetryException from an underlying
     Net2CogError that no output files were produced.
 
     """
@@ -107,7 +107,7 @@ def test_service_error(mock_environ, temp_dir, smap_rss_l3_sss_operation_message
     ]
 
     with patch.object(sys, 'argv', test_args):
-        with pytest.raises(HarmonyException):
+        with pytest.raises(NoRetryException, match='net2cog failed to convert'):
             net2cog.netcdf_convert_harmony.main()
 
 
