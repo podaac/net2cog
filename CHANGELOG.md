@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 ### Changed
+- [DAS-2560](https://bugs.earthdata.nasa.gov/browse/DAS-2560): `harmony:variable` on the input STAC item now takes precedence over variables in the Harmony Message. When it is present, only that variable is processed. When it is absent, variable selection is unchanged.
 - [issues/110] Service failures unlikely to succeed on retry now raise `NoRetryException` instead of `HarmonyException`.
 ### Deprecated
 ### Removed
