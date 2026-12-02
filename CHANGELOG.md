@@ -12,6 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 ### Security
 
+
+## [1.5.0]
+### Added
+### Changed
+- [DAS-2560](https://bugs.earthdata.nasa.gov/browse/DAS-2560): `harmony:variable` on the input STAC item now takes precedence over variables in the Harmony Message. When it is present, only that variable is processed. When it is absent, variable selection is unchanged.
+- [issues/110] Service failures unlikely to succeed on retry now raise `NoRetryException` instead of `HarmonyException`.
+### Deprecated
+### Removed
+### Fixed
+### Security
+
 ## [1.4.1]
 ### Added
 - [DAS-2490](https://bugs.earthdata.nasa.gov/browse/DAS-2490): Process only the variable named by the `harmony:variable` property on the input STAC item, when the Harmony message specifies no variables.
@@ -124,7 +135,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Setup process for deploying the netcdf reformatter to SIT using Terraform deployment via Jenkins.  In order to accomplish this I setup unique terraform naming conventions for the netcdf converter while maintaining the same terraform config as l2ss.  Updated the jenkins logic to allow for SIT deployment testing.
 
 
-[Unreleased]: https://github.com/podaac/net2cog/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/podaac/net2cog/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/podaac/net2cog/compare/v1.5.0...HEAD
 [1.4.1]: https://github.com/podaac/net2cog/compare/v1.4.1...HEAD
 [1.4.0]: https://github.com/podaac/net2cog/compare/v1.4.0...HEAD
 [1.3.0]: https://github.com/podaac/net2cog/compare/v1.3.0...HEAD
